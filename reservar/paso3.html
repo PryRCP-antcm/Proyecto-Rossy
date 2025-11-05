@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 3: Seleccionar Horario</title>
+    <style>
+        /* Importar la fuente Roboto de Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        /* --- ESTILOS GLOBALES DEL USUARIO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        html {
+            font-size: 150%; /* Aumenta el tamaño base de la fuente */
+        }
+        /* ------------------------------------ */
+
+
+        /* Paleta de Colores Consistente */
+        :root {
+            --body-bg: #2b2b2b;
+            --navbar-bg: #1e1e1e;
+            --dark-grey: #333333; /* Usado para el contenedor principal */
+            --light-grey: #404040; /* Usado para elementos de hora no seleccionados */
+            --pink-accent: #FF69B4; /* Hot Pink */
+            --light-pink-bg: #ca64a7; /* Tono de botón oscuro */
+            --text-color: #ffffff;
+            --secondary-text: #cccccc;
+            --completed-step: #4CAF50; /* Verde o un color que indique completado */
+            --selected-bg: var(--pink-accent); /* Fondo para hora seleccionada */
+            --selected-text: var(--navbar-bg); /* Texto para hora seleccionada */
+            --available-time: #555555; /* Fondo para hora disponible */
+            --unavailable-time: #3d3d3d; /* Fondo para hora no disponible */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: var(--body-bg);
+            color: var(--text-color);
+        }
+
+        /* Contenido Principal - Ocupa el espacio central */
+        .main-content {
+            flex-grow: 1;
+            padding: 20px 20px 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- NAVBAR STYLING (Se mantiene igual) --- */
+        .navbar {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--navbar-bg);
+            padding: 10px 20px;
+        }
+
+        .logo {
+            color: var(--pink-accent);
+            font-weight: bold;
+            font-size: 44px;
+        }
+        
+        .navbar nav {
+            display: flex;
+            position: static;
+            transform: none;
+            order: 0;
+            margin-left: 50px;
+        }
+
+        .navbar nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .navbar nav a {
+            position: relative;
+            text-decoration: none;
+            color: var(--pink-accent);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 20px;
+        }
+
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: var(--pink-accent);
+            transition: width 0.3s ease;
+        }
+
+        .navbar nav a:hover {
+            color: var(--text-color);
+        }
+
+        .navbar nav a:hover::after {
+            width: 100%;
+        }
+
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .location-select-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border: 2px solid var(--pink-accent);
+            background-color: #3c3c3c;
+            color: var(--pink-accent);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+        .location-select-wrapper:hover {
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg); 
+        }
+
+        .location-select-wrapper select {
+            background-color: transparent;
+            color: inherit;
+            border: none;
+            outline: none;
+            appearance: none; 
+            cursor: pointer;
+            font-size: 1em;
+            padding-right: 20px; 
+        }
+
+        .location-select-wrapper .select-icon {
+            font-size: 0.8em;
+            pointer-events: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-button {
+            padding: 5px 10px;
+            border: 2px solid var(--pink-accent);
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background-color: var(--navbar-bg);
+            color: var(--pink-accent);
+        }
+
+
+        /* Responsive Navbar */
+        @media (max-width: 900px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .navbar nav {
+                margin: 10px 0;
+                order: 3;
+            }
+            .actions {
+                margin-top: 10px;
+                gap: 15px;
+            }
+        }
+
+        /* --- ESTILOS DEL STEPPER (PASOS) --- */
+        .stepper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex-basis: 0;
+            flex-grow: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: var(--dark-grey);
+            color: var(--text-color);
+            border: 2px solid #555;
+            font-weight: bold;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        /* Estilo para el paso completado (Paso 1, 2) */
+        .step.completed .step-number {
+            background-color: var(--completed-step);
+            color: var(--navbar-bg);
+            border-color: var(--completed-step);
+        }
+
+        /* Estilo para el paso activo (Paso 3) */
+        .step.active .step-number {
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg);
+            border: 2px solid var(--pink-accent);
+            position: relative;
+        }
+        
+        /* Línea divisoria */
+        .step-divider {
+            height: 2px;
+            background-color: #555;
+            width: 100%;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            z-index: 1;
+        }
+        
+        /* El último paso no necesita divisor a la derecha */
+        .step:last-child .step-divider {
+            display: none;
+        }
+        
+        /* Línea de progreso (entre pasos completados y activos) */
+        .step.completed .step-divider,
+        .step:nth-child(2).completed .step-divider {
+            background-color: var(--pink-accent); /* Línea activa o completada es rosa */
+        }
+        .step.active .step-divider {
+             background-color: var(--pink-accent); /* La línea saliendo del paso activo también es rosa */
+        }
+        .step:nth-child(3).active .step-divider {
+            background-color: var(--pink-accent); /* La línea entrando al paso activo (3) debe ser rosa */
+        }
+
+
+        /* --- ANIMACIÓN DEL PASO ACTIVO (Anillo Pulsante) --- */
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.4); /* Pink Accent */
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 105, 180, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0);
+            }
+        }
+
+        .step.active .step-number {
+            animation: pulse-ring 1.5s infinite;
+        }
+        /* ------------------------------------------------ */
+
+
+        /* --- ESTILOS DEL CONTENIDO PRINCIPAL --- */
+        .header-section {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: var(--text-color);
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        /* Contenedor principal para Fecha y Hora */
+        .date-time-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            background-color: var(--dark-grey);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 0 5px var(--pink-accent);
+            display: flex;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .date-time-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        /* Estilos de la Columna de Fecha (Calendario) */
+        .date-column, .time-column {
+            flex: 1;
+            padding: 10px;
+        }
+
+        .column-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--pink-accent);
+            padding-bottom: 10px;
+        }
+
+        /* --- CALENDARIO INTERACTIVO --- */
+        .calendar {
+            background-color: var(--body-bg);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-month-year {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--pink-accent);
+        }
+
+        .nav-arrow {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        .nav-arrow:hover {
+            background-color: var(--dark-grey);
+        }
+
+        .calendar-days-names {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-weight: bold;
+            color: var(--secondary-text);
+            margin-bottom: 5px;
+            font-size: 0.8em;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 10px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.2s, color 0.2s;
+            background-color: var(--dark-grey);
+            border: 1px solid #555;
+            user-select: none;
+        }
+
+        .calendar-day:hover:not(.empty):not(.selected) {
+            background-color: var(--available-time);
+        }
+
+        .calendar-day.empty {
+            background: none;
+            cursor: default;
+            border: none;
+        }
+
+        .calendar-day.selected {
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg);
+            font-weight: bold;
+            border: 1px solid var(--text-color);
+        }
+
+        .calendar-day.today {
+            border: 2px solid var(--pink-accent);
+        }
+        
+        .calendar-day.past {
+            background-color: var(--unavailable-time);
+            color: #888;
+            cursor: not-allowed;
+            border: 1px dashed #555;
+        }
+
+        /* --- ESTILOS DE LA CUADRÍCULA DE HORAS --- */
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding-top: 5px; /* Ajuste visual */
+        }
+
+        .time-slot {
+            padding: 15px 10px;
+            text-align: center;
+            background-color: var(--available-time);
+            border: 2px solid var(--pink-accent);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s, color 0.2s, transform 0.2s;
+        }
+
+        .time-slot:hover {
+            background-color: var(--dark-grey);
+            transform: translateY(-2px);
+        }
+
+        .time-slot.selected {
+            background-color: var(--selected-bg);
+            color: var(--selected-text);
+            border-color: var(--text-color);
+            transform: scale(1.05);
+        }
+
+        .time-slot.unavailable {
+            background-color: var(--unavailable-time);
+            color: #888888;
+            border-color: #555555;
+            cursor: not-allowed;
+            text-decoration: line-through;
+            opacity: 0.7;
+            transform: none;
+        }
+
+        .time-slot.unavailable:hover {
+            background-color: var(--unavailable-time);
+        }
+
+        /* Contenedor para botones de navegación inferior */
+        .navigation-buttons {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* Estilo general para botones de navegación */
+        .nav-action-button {
+            border: none;
+            border-radius: 8px;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Botón Atrás (Un poco más discreto) */
+        .back-button {
+            background-color: var(--light-pink-bg);
+            color: var(--dark-grey);
+        }
+        .back-button:hover {
+            background-color: var(--pink-accent);
+            color: var(--text-color);
+        }
+
+        /* Botón Siguiente (Color principal) */
+        .next-button {
+            background-color: var(--light-pink-bg);
+            color: var(--dark-grey);
+        }
+        .next-button:hover {
+            background-color: var(--pink-accent);
+            color: var(--text-color);
+        }
+
+        /* Estilos del Pie de Página (Footer) */
+        .footer {
+            background-color: var(--navbar-bg);
+            text-align: center;
+            padding: 15px;
+            color: var(--pink-accent);
+            font-size: 20px;
+            width: 100%;
+        }
+
+        .footer p {
+            margin: 0;
+            color: inherit;
+            font-size: 0.9em; 
+        }
+
+        /* Estilo para el mensaje temporal */
+        #messageBox {
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            background-color: var(--pink-accent); 
+            color: var(--navbar-bg); 
+            padding: 10px 20px; 
+            border-radius: 8px; 
+            z-index: 1000; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            transition: opacity 0.5s; 
+            font-size: 1em;
+            opacity: 0;
+            pointer-events: none; /* No bloquear clicks */
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">ROSSY</div>
+        <nav>
+            <ul>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/paginas/nosotros.html">Nosotros</a></li>
+                <li><a href="/paginas/contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="actions">
+            <div class="location-select-wrapper">
+                <span>Sede</span>
+                <select class="location-select">
+                    <option>Lima</option>
+                    <option>Surco</option>
+                    <option>Lurin</option>
+                </select>
+                <span class="select-icon">⌵</span>
+            </div>
+            <button class="nav-button">
+                Cerrar Sesión
+            </button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- STEPS PROGRESS BAR -->
+        <div class="stepper">
+            
+            <!-- Paso 1 (Completado) -->
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 2 (Completado) -->
+            <div class="step completed">
+                <div class="step-number">2</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 3 (Activo y Animado) -->
+            <div class="step active">
+                <div class="step-number">3</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 4 (Pendiente) -->
+            <div class="step">
+                <div class="step-number">4</div>
+            </div>
+        </div>
+
+        <!-- TÍTULO -->
+        <div class="header-section">
+            <h1 class="section-title">Paso 3: Seleccionar Horario</h1>
+        </div>
+        
+        <!-- CONTENEDOR DE FECHA Y HORA -->
+        <div class="date-time-wrapper">
+            
+            <!-- Columna de Fecha (Calendario) -->
+            <div class="date-column">
+                <h2 class="column-title">Fecha</h2>
+                <div class="calendar" id="appointmentCalendar">
+                    <!-- El calendario se generará aquí con JavaScript -->
+                </div>
+            </div>
+
+            <!-- Columna de Hora -->
+            <div class="time-column">
+                <h2 class="column-title">Hora</h2>
+                <!-- Las horas se renderizarán aquí -->
+                <div class="time-grid" id="timeGrid">
+                    <!-- Horas de ejemplo (el JS las manejará) -->
+                    <!-- Simulación de disponibilidad: 12:00, 16:00, 19:00 están indisponibles -->
+                    <div class="time-slot" data-time="08:00">08:00</div>
+                    <div class="time-slot" data-time="09:00">09:00</div>
+                    <div class="time-slot" data-time="10:00">10:00</div>
+                    <div class="time-slot" data-time="11:00">11:00</div>
+                    <div class="time-slot unavailable" data-time="12:00">12:00</div>
+                    <div class="time-slot" data-time="13:00">13:00</div>
+                    <div class="time-slot" data-time="14:00">14:00</div>
+                    <div class="time-slot" data-time="15:00">15:00</div>
+                    <div class="time-slot unavailable" data-time="16:00">16:00</div>
+                    <div class="time-slot" data-time="17:00">17:00</div>
+                    <div class="time-slot" data-time="18:00">18:00</div>
+                    <div class="time-slot unavailable" data-time="19:00">19:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de Navegación -->
+        <div class="navigation-buttons">
+            <button class="nav-action-button back-button">
+                 <a href="/reservar/paso2.html" style="color: white; text-decoration: none;">Atras</a>
+            </button>
+            <button class="nav-action-button next-button">
+                 <a href="/reservar/paso4.html" style="color: white; text-decoration: none;">Siguiente</a>
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor de mensajes temporales (reemplaza alert) -->
+    <div id="messageBox"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Todos los derechos reservados a Rossy ©</p>
+    </footer>
+    
+    <script>
+        // --- Variables de estado ---
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let selectedDate = null; // Almacena el objeto Date seleccionado
+        let selectedTime = null; // Almacena la cadena de tiempo seleccionada ("HH:MM")
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        // --- Utilidades ---
+        const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        const dayNames = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+
+        // Función para mostrar un mensaje temporal (sustituye a alert)
+        function showTemporaryMessage(message) {
+            let messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.style.opacity = '1';
+
+            setTimeout(() => {
+                messageBox.style.opacity = '0';
+            }, 3000);
+        }
+
+        // --- Lógica del Calendario ---
+
+        function renderCalendar() {
+            const calendarEl = document.getElementById('appointmentCalendar');
+            const date = new Date(currentYear, currentMonth);
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay(); // 0=Dom, 1=Lun
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            // Ajustar el día de inicio para que Lunes sea 0
+            const startDayIndex = firstDay === 0 ? 6 : firstDay - 1; 
+
+            // Construir el HTML del calendario
+            let html = `
+                <div class="calendar-header">
+                    <button class="nav-arrow" onclick="changeMonth(-1)">&#9664;</button>
+                    <span class="calendar-month-year">${monthNames[currentMonth]} ${currentYear}</span>
+                    <button class="nav-arrow" onclick="changeMonth(1)">&#9654;</button>
+                </div>
+                <div class="calendar-days-names">
+                    ${dayNames.map(day => `<span>${day}</span>`).join('')}
+                </div>
+                <div class="calendar-days">
+            `;
+
+            // Días vacíos del mes anterior
+            for (let i = 0; i < startDayIndex; i++) {
+                html += `<div class="calendar-day empty"></div>`;
+            }
+
+            // Días del mes actual
+            for (let day = 1; day <= daysInMonth; day++) {
+                const currentDate = new Date(currentYear, currentMonth, day);
+                currentDate.setHours(0, 0, 0, 0); 
+                
+                let classes = 'calendar-day';
+                
+                // Marcar el día actual (si está en el mes renderizado)
+                if (currentDate.getTime() === today.getTime()) {
+                    classes += ' today';
+                }
+
+                // Marcar días pasados
+                if (currentDate.getTime() < today.getTime()) {
+                    classes += ' past';
+                }
+
+                // Marcar día seleccionado
+                if (selectedDate && currentDate.getTime() === selectedDate.getTime()) {
+                    classes += ' selected';
+                }
+
+                // Añadir listener de click al día
+                html += `<div class="${classes}" data-date="${currentYear}-${currentMonth + 1}-${day}">${day}</div>`;
+            }
+
+            html += `</div>`;
+            calendarEl.innerHTML = html;
+
+            // Añadir eventos de click a los días
+            document.querySelectorAll('.calendar-day:not(.empty):not(.past)').forEach(dayEl => {
+                dayEl.addEventListener('click', handleDateSelection);
+            });
+        }
+
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            } else if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            // Evitar ir a meses pasados
+            const newDate = new Date(currentYear, currentMonth);
+            if (newDate < new Date(today.getFullYear(), today.getMonth())) {
+                 currentMonth -= direction; // Revertir el cambio
+                 showTemporaryMessage("No puedes reservar citas en meses pasados.");
+                 return;
+            }
+
+            renderCalendar();
+            // Deseleccionar hora y limpiar estado al cambiar de mes/día
+            clearTimeSelection();
+        }
+        
+        function handleDateSelection(event) {
+            const dateStr = event.target.getAttribute('data-date');
+            const [year, month, day] = dateStr.split('-').map(Number);
+            
+            const newDate = new Date(year, month - 1, day);
+            newDate.setHours(0, 0, 0, 0); 
+
+            // Deseleccionar cualquier día previamente seleccionado
+            document.querySelectorAll('.calendar-day.selected').forEach(el => {
+                el.classList.remove('selected');
+            });
+
+            // Seleccionar el nuevo día
+            event.target.classList.add('selected');
+            selectedDate = newDate;
+            
+            showTemporaryMessage(`Fecha seleccionada: ${day}/${month}/${year}`);
+            
+            // Al seleccionar una nueva fecha, limpiar la selección de hora
+            clearTimeSelection(); 
+            // Aquí se actualizarían las horas disponibles si vinieran de una API
+            updateTimeSlotsAvailability(selectedDate);
+        }
+        
+        // --- Lógica de la Hora ---
+
+        function clearTimeSelection() {
+            selectedTime = null;
+            document.querySelectorAll('.time-slot.selected').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+        }
+
+        function handleTimeSelection(event) {
+            const slot = event.target;
+            
+            // Si la hora no está disponible, no hacer nada
+            if (slot.classList.contains('unavailable')) {
+                showTemporaryMessage("Esta hora ya está reservada o no está disponible.");
+                return;
+            }
+
+            // Implementar la regla de SELECCIÓN ÚNICA
+            if (slot.classList.contains('selected')) {
+                // Si ya está seleccionado, deseleccionar
+                slot.classList.remove('selected');
+                selectedTime = null;
+            } else {
+                // Si no está seleccionado, deseleccionar el anterior y seleccionar este
+                clearTimeSelection();
+                slot.classList.add('selected');
+                selectedTime = slot.getAttribute('data-time');
+                showTemporaryMessage(`Hora seleccionada: ${selectedTime}`);
+            }
+            console.log("Hora seleccionada:", selectedTime);
+        }
+        
+        // Función de simulación: actualiza la disponibilidad de las horas
+        function updateTimeSlotsAvailability(date) {
+            // En una aplicación real, aquí harías una llamada a la API
+            // para obtener la disponibilidad del estilista seleccionado para esta fecha.
+            // Para la demostración, solo limpiamos y reactivamos los listeners.
+            const timeSlots = document.querySelectorAll('.time-slot');
+            
+            // Limpiar selección de hora
+            clearTimeSelection();
+
+            timeSlots.forEach(slot => {
+                // Eliminar listeners antiguos para evitar duplicados
+                slot.removeEventListener('click', handleTimeSelection);
+                
+                // Simulación: Habilitar todas las horas si es un día futuro/activo
+                slot.classList.remove('unavailable');
+                slot.style.opacity = '1';
+
+                // Simulación: Mantener las indisponibles para demostración
+                const time = slot.getAttribute('data-time');
+                if (['12:00', '16:00', '19:00'].includes(time)) {
+                     slot.classList.add('unavailable');
+                } else {
+                    // Solo añadir listener si la hora está disponible
+                    slot.addEventListener('click', handleTimeSelection);
+                }
+
+                // Manejar días pasados (aunque el calendario ya evita que se seleccionen)
+                const now = new Date();
+                const currentHour = now.getHours();
+                if (date.getTime() === today.getTime()) {
+                    const slotHour = parseInt(time.split(':')[0], 10);
+                    if (slotHour <= currentHour) {
+                         slot.classList.add('unavailable');
+                         slot.removeEventListener('click', handleTimeSelection);
+                    }
+                }
+            });
+        }
+
+        // --- Inicialización y Listeners del Control ---
+        window.onload = function() {
+            // 1. Renderizar el calendario inicial
+            renderCalendar();
+            
+            // 2. Inicializar listeners para las horas disponibles por defecto
+            updateTimeSlotsAvailability(new Date(currentYear, currentMonth, today.getDate())); 
+
+            // 3. Manejo del botón Siguiente
+            const nextButton = document.querySelector('.next-button');
+            nextButton.addEventListener('click', function() {
+                if (!selectedDate) {
+                    showTemporaryMessage("Por favor, selecciona una fecha en el calendario.");
+                    return;
+                }
+                if (!selectedTime) {
+                    showTemporaryMessage("Por favor, selecciona una hora disponible.");
+                    return;
+                }
+                
+                // Formatear la fecha para el mensaje
+                const dateStr = selectedDate.toLocaleDateString('es-ES');
+                
+                // Aquí se manejaría la navegación al siguiente paso (Paso 4)
+                showTemporaryMessage(`Cita reservada para: ${dateStr} a las ${selectedTime}. ¡Continuando al Paso 4!`);
+            });
+
+             // 4. Manejo del botón Atrás
+            const backButton = document.querySelector('.back-button');
+            backButton.addEventListener('click', function() {
+                // Lógica de navegación a la página anterior (Paso 2: seleccionar_estilista.html)
+                showTemporaryMessage("Volviendo al Paso 2: Selección de Estilista");
+                // window.location.href = 'seleccionar_estilista.html'; // Descomentar para navegación real
+            });
+            
+            // Inicialmente, seleccionar el día de hoy para que las horas se muestren activas si es necesario
+            const todayDayEl = document.querySelector(`.calendar-day.today`);
+            if(todayDayEl) {
+                 todayDayEl.classList.add('selected');
+                 selectedDate = today;
+            }
+        };
+    </script>
+</body>
+</html>

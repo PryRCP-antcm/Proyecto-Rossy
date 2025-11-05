@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Administrativo ROSSY</title>
+    <style>
+        /* Importar la fuente Roboto de Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+        /* --- ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        html {
+            font-size: 100%;
+        }
+
+        /* Paleta de Colores Consistente (Ajustada al estilo ROSSY) */
+        :root {
+            --body-bg: #333333; /* Gris Oscuro Principal */
+            --navbar-bg: #1e1e1e; /* Casi negro para barra superior/inferior */
+            --card-bg: #404040; /* Gris oscuro para el contenedor del formulario */
+            --pink-accent: #FF69B4; /* Hot Pink (Rosa Vibrante) */
+            --light-pink-btn: #D68FAD; /* Tono de rosa más claro para botones y borde interior */
+            --text-color: #ffffff;
+            --secondary-text: #cccccc;
+            --input-bg: #505050; /* Fondo más oscuro para inputs */
+            --input-border: #FF69B4;
+            --hover-bg: #d799b6; /* Un tono intermedio para hover */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            /* Asegura que el body ocupe al menos toda la altura de la ventana */
+            min-height: 100vh; 
+            background-color: var(--body-bg);
+            color: var(--text-color);
+        }
+
+        /* Contenedor principal que centra el formulario */
+        .main-content {
+            /* Flex-grow asegura que este div ocupe todo el espacio restante, empujando el footer hacia abajo */
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* --- NAVBAR STYLING (Superior) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--navbar-bg);
+            padding: 10px 20px;
+            font-size: 1.2em;
+        }
+
+        .logo {
+            color: var(--pink-accent);
+            font-weight: 900;
+            font-size: 1.5em;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--pink-accent);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--text-color);
+        }
+
+        /* --- FORM CARD STYLING --- */
+        .admin-login-card {
+            width: 100%;
+            max-width: 550px; 
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px; 
+            box-shadow: 0 0 0 5px var(--pink-accent); 
+            display: flex;
+            flex-direction: column;
+            gap: 40px; 
+        }
+
+        .card-header {
+            text-align: center;
+            font-size: 1.8em; 
+            font-weight: 700;
+            color: var(--text-color); 
+            padding-bottom: 20px; 
+            border-bottom: 2px solid var(--pink-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            /* Margen inferior para separar los inputs */
+            margin-bottom: 20px; 
+            gap: 8px; 
+        }
+        
+        .form form > .form-group:last-of-type {
+            margin-bottom: 0;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 20px 18px; 
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            border: 2px solid var(--pink-accent); 
+            border-radius: 8px;
+            font-size: 1.1em; 
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .input-field::placeholder {
+            color: var(--secondary-text); 
+            font-weight: 500;
+            opacity: 1; 
+        }
+
+        .input-field:focus {
+            border-color: var(--pink-accent);
+            box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.5); 
+        }
+        
+        /* --- BOTONES --- */
+        
+        .login-button {
+            width: 100%;
+            padding: 20px; 
+            background-color: var(--light-pink-btn); 
+            color: var(--navbar-bg); 
+            border: none;
+            border-radius: 8px;
+            font-size: 1.3em; 
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px; 
+        }
+
+        .login-button:hover {
+            background-color: var(--pink-accent); 
+            color: var(--text-color); 
+        }
+        
+        .back-to-home-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px 40px; 
+            margin-top: 30px; 
+            background-color: var(--light-pink-btn);
+            color: var(--navbar-bg);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .back-to-home-button:hover {
+            background-color: var(--pink-accent);
+            color: var(--text-color);
+        }
+        
+        /* --- FOOTER STYLING (Pegado al fondo del contenido y letra rosada) --- */
+        .footer-bottom {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Fondo al color de la barra superior/navegación */
+            background-color: var(--navbar-bg); 
+            padding: 10px 20px;
+            /* CAMBIO: Color del texto al rosa vibrante */
+            color: var(--pink-accent); 
+            font-size: 0.9em;
+            /* Asegura que no haya padding/margin extra */
+            margin-top: auto; 
+        }
+        
+        .footer-bottom p {
+            margin: 0;
+            color: inherit;
+        }
+
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 600px) {
+            .admin-login-card {
+                padding: 20px;
+                gap: 30px; 
+            }
+            .card-header {
+                font-size: 1.4em;
+            }
+            .login-button {
+                font-size: 1.1em;
+                padding: 15px;
+            }
+            .back-to-home-button {
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER (Simplificado: Solo ROSSY (Logo) e Inicio) -->
+    <header class="navbar">
+        <!-- Logo/Nombre -->
+        <div class="logo">ROSSY</div>
+        
+        <!-- Enlace de navegación (Se asume que la navegación es estática en esta vista) -->
+        <a href="#" class="nav-link">Inicio</a>
+    </header>
+
+    <div class="main-content">
+        
+        <!-- CARD DE ACCESO ADMINISTRATIVO -->
+        <div class="admin-login-card">
+            
+            <div class="card-header">
+                Acceso Administrativo
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+                
+                <div class="form-group">
+                    <!-- Se usa placeholder como etiqueta visible (como en el mockup) -->
+                    <input type="email" id="email" class="input-field" placeholder="Correo" required>
+                </div>
+
+                <div class="form-group">
+                    <!-- Se usa placeholder como etiqueta visible (como en el mockup) -->
+                    <input type="password" id="password" class="input-field" placeholder="Contraseña" required>
+                </div>
+                
+                <!-- SE REMUEVE EL ENLACE DE OLVIDASTE CONTRASEÑA -->
+
+                <button type="submit" class="login-button">
+                    <span class="lock-icon">➡️</span>
+                    Iniciar Sesión
+                </button>
+            </form>
+        </div>
+
+        <!-- Botón Volver al Inicio -->
+        <button class="back-to-home-button" onclick="handleBackToHome()">
+            <span class="home-icon">🏠</span>
+            Volver al Inicio
+        </button>
+
+    </div>
+
+    <!-- FOOTER (ACTUALIZADO: Usando la clase .footer-bottom para pegarse al final del contenido) -->
+    <footer class="footer-bottom">
+        <p>Todos los derechos reservados a Rossy ©</p>
+    </footer>
+    
+    <script>
+        // Función para manejar el inicio de sesión
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            console.log("Intentando iniciar sesión como Admin...");
+            console.log(`Email: ${email}`);
+            console.log(`Contraseña: ${password}`);
+            
+            // Simulación de respuesta
+            if (email.includes("admin")) {
+                 console.log("Inicio de sesión exitoso. Redirigiendo a panel de administración.");
+            } else {
+                 console.log("Error de credenciales. Inténtalo de nuevo.");
+            }
+        }
+
+        // Función para volver al inicio
+        function handleBackToHome() {
+            console.log("Volviendo al inicio...");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 4: Confirmar Cita</title>
+    <style>
+        /* Importar la fuente Roboto de Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        /* --- ESTILOS GLOBALES DEL USUARIO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        html {
+            font-size: 150%; /* Aumenta el tamaño base de la fuente */
+        }
+        /* ------------------------------------ */
+
+
+        /* Paleta de Colores Consistente */
+        :root {
+            --body-bg: #2b2b2b;
+            --navbar-bg: #1e1e1e;
+            --dark-grey: #333333; /* Usado para el contenedor principal */
+            --light-grey: #404040; /* Usado para las filas de la tabla */
+            --pink-accent: #FF69B4; /* Hot Pink */
+            --light-pink-bg: #ca64a7; /* Tono de botón oscuro */
+            --text-color: #ffffff;
+            --secondary-text: #cccccc;
+            --completed-step: #4CAF50; /* Verde o un color que indique completado */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: var(--body-bg);
+            color: var(--text-color);
+        }
+
+        /* Contenido Principal - Ocupa el espacio central */
+        .main-content {
+            flex-grow: 1;
+            padding: 20px 20px 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- NAVBAR STYLING (Se mantiene igual) --- */
+        .navbar {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--navbar-bg);
+            padding: 10px 20px;
+        }
+
+        .logo {
+            color: var(--pink-accent);
+            font-weight: bold;
+            font-size: 44px;
+        }
+        
+        .navbar nav {
+            display: flex;
+            position: static;
+            transform: none;
+            order: 0;
+            margin-left: 50px;
+        }
+
+        .navbar nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .navbar nav a {
+            position: relative;
+            text-decoration: none;
+            color: var(--pink-accent);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 20px;
+        }
+
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: var(--pink-accent);
+            transition: width 0.3s ease;
+        }
+
+        .navbar nav a:hover {
+            color: var(--text-color);
+        }
+
+        .navbar nav a:hover::after {
+            width: 100%;
+        }
+
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .location-select-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border: 2px solid var(--pink-accent);
+            background-color: #3c3c3c;
+            color: var(--pink-accent);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+        .location-select-wrapper:hover {
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg); 
+        }
+
+        .location-select-wrapper select {
+            background-color: transparent;
+            color: inherit;
+            border: none;
+            outline: none;
+            appearance: none; 
+            cursor: pointer;
+            font-size: 1em;
+            padding-right: 20px; 
+        }
+
+        .location-select-wrapper .select-icon {
+            font-size: 0.8em;
+            pointer-events: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-button {
+            padding: 5px 10px;
+            border: 2px solid var(--pink-accent);
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background-color: var(--navbar-bg);
+            color: var(--pink-accent);
+        }
+
+        /* Responsive Navbar */
+        @media (max-width: 900px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .navbar nav {
+                margin: 10px 0;
+                order: 3;
+            }
+            .actions {
+                margin-top: 10px;
+                gap: 15px;
+            }
+        }
+
+        /* --- ESTILOS DEL STEPPER (PASOS) --- */
+        .stepper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex-basis: 0;
+            flex-grow: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: var(--dark-grey);
+            color: var(--text-color);
+            border: 2px solid #555;
+            font-weight: bold;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        /* Estilo para el paso completado (Paso 1, 2, 3) */
+        .step.completed .step-number {
+            background-color: var(--completed-step);
+            color: var(--navbar-bg);
+            border-color: var(--completed-step);
+        }
+
+        /* Estilo para el paso activo (Paso 4) */
+        .step.active .step-number {
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg);
+            border: 2px solid var(--pink-accent);
+            position: relative;
+        }
+        
+        /* Línea divisoria */
+        .step-divider {
+            height: 2px;
+            background-color: #555;
+            width: 100%;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            z-index: 1;
+        }
+        
+        /* El último paso no necesita divisor a la derecha */
+        .step:last-child .step-divider {
+            display: none;
+        }
+        
+        /* Línea de progreso (entre pasos completados y activos) */
+        .step.completed .step-divider,
+        .step:nth-child(2).completed .step-divider,
+        .step:nth-child(3).completed .step-divider {
+            background-color: var(--pink-accent); 
+        }
+
+        /* La línea que entra al paso activo (4) debe ser rosa */
+        .step:nth-child(4).active .step-divider {
+            background-color: var(--pink-accent); 
+        }
+
+
+        /* --- ANIMACIÓN DEL PASO ACTIVO (Anillo Pulsante) --- */
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.4); /* Pink Accent */
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 105, 180, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0);
+            }
+        }
+
+        .step.active .step-number {
+            animation: pulse-ring 1.5s infinite;
+        }
+        /* ------------------------------------------------ */
+
+
+        /* --- ESTILOS DEL CONTENIDO PRINCIPAL --- */
+        .header-section {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: var(--text-color);
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        /* Contenedor principal del Resumen */
+        .summary-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--dark-grey);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 0 5px var(--pink-accent);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .summary-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--pink-accent);
+            border-bottom: 2px solid var(--secondary-text);
+            padding-bottom: 10px;
+        }
+
+        /* Bloque de Información General (Cliente, Estilista, Fecha) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 1em;
+        }
+
+        .info-icon {
+            font-size: 1.5em;
+            color: var(--pink-accent);
+        }
+
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: var(--secondary-text);
+            font-size: 0.85em;
+        }
+
+        .info-value {
+            font-weight: 700;
+            color: var(--text-color);
+            word-break: break-all;
+        }
+
+        /* Tabla de Servicios */
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .services-table th, .services-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #555555;
+            font-size: 0.95em;
+        }
+
+        .services-table th {
+            background-color: var(--light-pink-bg);
+            color: var(--navbar-bg);
+            font-weight: bold;
+        }
+
+        .services-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .services-table .total-row td {
+            background-color: var(--light-grey);
+            color: var(--pink-accent);
+            font-weight: bold;
+            font-size: 1.1em;
+            border-top: 2px solid var(--pink-accent);
+        }
+
+        .services-table .total-row td:first-child {
+            text-align: right;
+            font-size: 1.2em;
+        }
+        
+        .services-table .total-row td:last-child {
+            width: 120px; /* Asegura que la columna de precio total tenga un ancho fijo */
+        }
+        
+        /* Ajuste de alineación para la columna de precio en la tabla */
+        .price-col, .duration-col {
+            text-align: right !important;
+            width: 100px;
+        }
+        
+        /* Ajuste de estilo para la columna de servicio */
+        .service-col {
+            width: auto;
+        }
+
+        /* Contenedor para botones de navegación inferior */
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 40px;
+        }
+
+        /* Estilo general para botones de navegación */
+        .nav-action-button {
+            border: none;
+            border-radius: 8px;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            flex-basis: 40%;
+            max-width: 300px;
+        }
+
+        /* Botón Atrás */
+        .back-button {
+            background-color: var(--light-pink-bg);
+            color: var(--dark-grey);
+        }
+        .back-button:hover {
+            background-color: var(--pink-accent);
+            color: var(--text-color);
+        }
+
+        /* Botón Confirmar CITA (Color principal) */
+        .confirm-button {
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg);
+        }
+        .confirm-button:hover {
+            background-color: var(--light-pink-bg);
+            color: var(--dark-grey);
+        }
+
+        /* Estilos del Pie de Página (Footer) */
+        .footer {
+            background-color: var(--navbar-bg);
+            text-align: center;
+            padding: 15px;
+            color: var(--pink-accent);
+            font-size: 20px;
+            width: 100%;
+        }
+
+        .footer p {
+            margin: 0;
+            color: inherit;
+            font-size: 0.9em; 
+        }
+
+        /* Estilo para el mensaje temporal */
+        #messageBox {
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            background-color: var(--completed-step); /* Verde para éxito */
+            color: var(--navbar-bg); 
+            padding: 10px 20px; 
+            border-radius: 8px; 
+            z-index: 1000; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            transition: opacity 0.5s; 
+            font-size: 1em;
+            opacity: 0;
+            pointer-events: none; /* No bloquear clicks */
+        }
+
+        /* Media queries para móvil */
+        @media (max-width: 600px) {
+            .summary-container {
+                padding: 20px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .services-table th, .services-table td {
+                padding: 10px 5px;
+                font-size: 0.85em;
+            }
+            .services-table .total-row td:first-child {
+                text-align: left;
+                font-size: 1em;
+            }
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+            .nav-action-button {
+                flex-basis: auto;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">ROSSY</div>
+        <nav>
+            <ul>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/paginas/nosotros.html">Nosotros</a></li>
+                <li><a href="/paginas/contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="actions">
+            <div class="location-select-wrapper">
+                <span>Sede</span>
+                <select class="location-select">
+                    <option>Lima</option>
+                    <option>Surco</option>
+                    <option>Lurin</option>
+                </select>
+                <span class="select-icon">⌵</span>
+            </div>
+            <button class="nav-button">
+                Cerrar Sesión
+            </button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- STEPS PROGRESS BAR -->
+        <div class="stepper">
+            
+            <!-- Paso 1 (Completado) -->
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 2 (Completado) -->
+            <div class="step completed">
+                <div class="step-number">2</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 3 (Completado) -->
+            <div class="step completed">
+                <div class="step-number">3</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 4 (Activo y Animado) -->
+            <div class="step active">
+                <div class="step-number">4</div>
+            </div>
+        </div>
+
+        <!-- TÍTULO -->
+        <div class="header-section">
+            <h1 class="section-title">Paso 4: Confirmar Cita</h1>
+        </div>
+        
+        <!-- CONTENEDOR DE RESUMEN -->
+        <div class="summary-container">
+            <h2 class="summary-title">Resumen de la Cita</h2>
+            
+            <!-- Bloque de Información General -->
+            <div class="info-grid">
+                
+                <!-- Cliente y Datos de Contacto (Columna Izquierda) -->
+                <div class="info-details-column">
+                    <div class="info-item">
+                        <span class="info-icon">👤</span> <!-- Cliente -->
+                        <div class="info-details">
+                            <span class="info-label">Cliente:</span>
+                            <span class="info-value">Rocío Miranda</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item" style="margin-top: 15px;">
+                        <span class="info-icon">✉️</span> <!-- Correo -->
+                        <div class="info-details">
+                            <span class="info-label">Correo:</span>
+                            <span class="info-value">rmiranda@gmail.com</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item" style="margin-top: 15px;">
+                        <span class="info-icon">📞</span> <!-- Teléfono -->
+                        <div class="info-details">
+                            <span class="info-label">Teléfono:</span>
+                            <span class="info-value">945 678 912</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Estilista y Fecha/Hora (Columna Derecha) -->
+                <div class="info-details-column">
+                    <div class="info-item">
+                        <span class="info-icon">✂️</span> <!-- Estilista -->
+                        <div class="info-details">
+                            <span class="info-label">Estilista:</span>
+                            <span class="info-value">Pedro García</span>
+                        </div>
+                    </div>
+
+                    <div class="info-item" style="margin-top: 15px;">
+                        <span class="info-icon">🗓️</span> <!-- Fecha y Hora -->
+                        <div class="info-details">
+                            <span class="info-label">Fecha y Hora:</span>
+                            <span class="info-value">03/09/2025 10:00</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sección de Servicios Seleccionados -->
+            <h3 class="summary-title" style="font-size: 1.4em; border-bottom: none;">Servicios seleccionados:</h3>
+            
+            <table class="services-table">
+                <thead>
+                    <tr>
+                        <th class="service-col">Servicio</th>
+                        <th class="duration-col">Duración</th>
+                        <th class="price-col">Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lavado y peinado</td>
+                        <td class="duration-col">20 min</td>
+                        <td class="price-col">S/ 35.00</td>
+                    </tr>
+                    <tr>
+                        <td>Corte de cabello</td>
+                        <td class="duration-col">35 min</td>
+                        <td class="price-col">S/ 35.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="2">Total:</td>
+                        <td class="price-col">S/ 70.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Botones de Navegación -->
+        <div class="navigation-buttons">
+            <button class="nav-action-button back-button" onclick="handleBack()">
+                 <a href="/reservar/paso3.html" style="color: white; text-decoration: none;">Atras</a>
+            </button>
+            <button class="nav-action-button confirm-button" onclick="handleConfirm()">
+                 <a href="/reservar/confirmacion.html" style="color: white; text-decoration: none;">Confirmar cita</a>
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor de mensajes temporales (reemplaza alert) -->
+    <div id="messageBox"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Todos los derechos reservados a Rossy ©</p>
+    </footer>
+    
+    <script>
+        // Función para mostrar un mensaje temporal (sustituye a alert)
+        function showTemporaryMessage(message, isSuccess = true) {
+            let messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            
+            // Cambiar color para éxito o error
+            messageBox.style.backgroundColor = isSuccess ? 'var(--completed-step)' : 'var(--pink-accent)';
+            messageBox.style.opacity = '1';
+
+            setTimeout(() => {
+                messageBox.style.opacity = '0';
+            }, 4000);
+        }
+
+        // Simulación de la acción de confirmar la cita
+        function handleConfirm() {
+            // Lógica de confirmación (ej: enviar datos a la base de datos)
+            showTemporaryMessage("¡Cita Confirmada con éxito! Revisa tu correo electrónico.", true);
+
+            // Redireccionar o mostrar pantalla de finalización después de la confirmación
+            // setTimeout(() => {
+            //     window.location.href = '/cita_finalizada.html'; 
+            // }, 4500);
+        }
+
+        // Simulación de la acción de volver atrás
+        function handleBack() {
+            showTemporaryMessage("Volviendo al Paso 3: Selección de Horario");
+            // window.location.href = 'seleccionar_horario.html'; // Descomentar para navegación real
+        }
+    </script>
+</body>
+</html>

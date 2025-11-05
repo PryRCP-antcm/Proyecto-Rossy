@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,8 +18,10 @@
         }
 
         html {
-            font-size: 150%; /* Aumenta el tamaño base de la fuente */
+            font-size: 150%;
+            /* Aumenta el tamaño base de la fuente */
         }
+
         /* ------------------------------------ */
 
 
@@ -26,14 +29,20 @@
         :root {
             --body-bg: #2b2b2b;
             --navbar-bg: #1e1e1e;
-            --dark-grey: #333333; /* Usado para el contenedor principal */
-            --light-grey: #404040; /* Usado para las tarjetas de servicio */
-            --pink-accent: #FF69B4; /* Hot Pink */
-            --light-pink-bg: #ca64a7; /* Tono de botón oscuro */
+            --dark-grey: #333333;
+            /* Usado para el contenedor principal */
+            --light-grey: #404040;
+            /* Usado para las tarjetas de servicio */
+            --pink-accent: #FF69B4;
+            /* Hot Pink */
+            --light-pink-bg: #ca64a7;
+            /* Tono de botón oscuro */
             --text-color: #ffffff;
             --secondary-text: #cccccc;
-            --selected-bg: #E05CA0; /* Pink slightly darker for selected background */
-            --selected-text: #1e1e1e; /* Dark text for selected card */
+            --selected-bg: #E05CA0;
+            /* Pink slightly darker for selected background */
+            --selected-text: #1e1e1e;
+            /* Dark text for selected card */
         }
 
         body {
@@ -68,23 +77,26 @@
             font-weight: bold;
             font-size: 44px;
         }
-        
+
         /* Ajuste del Nav para la nueva estructura (Sede, Cerrar Sesión) */
         .navbar nav {
             /* Flex properties para que ocupe el espacio central */
-            flex-grow: 1; 
+            flex-grow: 1;
             display: flex;
-            justify-content: center; /* Centra los enlaces */
+            justify-content: center;
+            /* Centra los enlaces */
             position: static;
             transform: none;
             order: 0;
-            margin: 0 50px; /* Margen para no chocar con Logo/Actions */
+            margin: 0 50px;
+            /* Margen para no chocar con Logo/Actions */
         }
 
         .navbar nav ul {
             display: flex;
             list-style: none;
-            gap: 40px; /* Mayor separación para enlaces centrales */
+            gap: 40px;
+            /* Mayor separación para enlaces centrales */
         }
 
         .navbar nav a {
@@ -121,7 +133,7 @@
             align-items: center;
             gap: 30px;
             /* Asegura que el área de acciones no se encoja */
-            flex-shrink: 0; 
+            flex-shrink: 0;
         }
 
         /* Estilos base para Select y Botones de acción */
@@ -139,9 +151,11 @@
             font-size: 20px;
             transition: color 0.3s ease, background-color 0.3s ease;
         }
+
         .location-select-wrapper:hover {
             background-color: var(--pink-accent);
-            color: var(--navbar-bg); /* Texto oscuro en hover */
+            color: var(--navbar-bg);
+            /* Texto oscuro en hover */
         }
 
         .location-select-wrapper select {
@@ -149,10 +163,12 @@
             color: inherit;
             border: none;
             outline: none;
-            appearance: none; /* Oculta la flecha nativa */
+            appearance: none;
+            /* Oculta la flecha nativa */
             cursor: pointer;
             font-size: 1em;
-            padding-right: 20px; /* Espacio para el icono de flecha */
+            padding-right: 20px;
+            /* Espacio para el icono de flecha */
         }
 
         .location-select-wrapper .select-icon {
@@ -160,7 +176,7 @@
             pointer-events: none;
             transition: color 0.3s ease;
         }
-        
+
         .nav-button {
             padding: 5px 10px;
             border: 2px solid var(--pink-accent);
@@ -185,18 +201,23 @@
                 flex-wrap: wrap;
                 justify-content: center;
             }
+
             .navbar nav {
                 margin: 10px 0;
                 order: 3;
-                width: 100%; /* Ocupa todo el ancho en móvil */
-                justify-content: space-around; /* Distribuye los enlaces */
+                width: 100%;
+                /* Ocupa todo el ancho en móvil */
+                justify-content: space-around;
+                /* Distribuye los enlaces */
                 flex-grow: 0;
             }
+
             .actions {
                 margin-top: 10px;
                 gap: 15px;
             }
         }
+
         /* ---------------------------------------------------- */
 
         /* --- ESTILOS DEL STEPPER (PASOS) --- */
@@ -237,9 +258,10 @@
             background-color: var(--pink-accent);
             color: var(--navbar-bg);
             border: 2px solid var(--pink-accent);
-            position: relative; /* Necesario para la animación */
+            position: relative;
+            /* Necesario para la animación */
         }
-        
+
         /* Línea divisoria */
         .step-divider {
             height: 2px;
@@ -250,20 +272,23 @@
             left: 50%;
             z-index: 1;
         }
-        
+
         /* El último paso no necesita divisor a la derecha */
         .step:last-child .step-divider {
             display: none;
         }
-        
+
         /* --- ANIMACIÓN DEL PASO ACTIVO (Anillo Pulsante) --- */
         @keyframes pulse-ring {
             0% {
-                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.4); /* Pink Accent */
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.4);
+                /* Pink Accent */
             }
+
             70% {
                 box-shadow: 0 0 0 15px rgba(255, 105, 180, 0);
             }
+
             100% {
                 box-shadow: 0 0 0 0 rgba(255, 105, 180, 0);
             }
@@ -272,6 +297,7 @@
         .step.active .step-number {
             animation: pulse-ring 1.5s infinite;
         }
+
         /* ------------------------------------------------ */
 
 
@@ -341,14 +367,18 @@
             background-color: var(--pink-accent);
             border-color: var(--text-color);
             transform: scale(1.02);
-            color: var(--selected-text); /* Cambia el color del texto para mejor contraste */
+            color: var(--selected-text);
+            /* Cambia el color del texto para mejor contraste */
         }
+
         .service-card.selected .service-card-title {
-            color: var(--selected-text); /* Título en el color de texto oscuro */
+            color: var(--selected-text);
+            /* Título en el color de texto oscuro */
         }
+
         .service-card.selected .service-card-price,
         .service-card.selected .service-card-duration {
-             color: var(--selected-text); 
+            color: var(--selected-text);
         }
 
 
@@ -366,6 +396,7 @@
             font-size: 0.9em;
             transition: color 0.2s;
         }
+
         .service-card-price {
             font-size: 1.2em;
             font-weight: bold;
@@ -405,12 +436,13 @@
         .footer p {
             margin: 0;
             color: inherit;
-            font-size: 0.9em; 
+            font-size: 0.9em;
         }
     </style>
 </head>
+
 <body>
-    
+
     <!-- HEADER / NAVBAR -->
     <header class="navbar">
         <div class="logo">ROSSY</div>
@@ -440,7 +472,7 @@
     <div class="main-content">
         <!-- STEPS PROGRESS BAR -->
         <div class="stepper">
-            
+
             <!-- Paso 1 (Activo y Animado) -->
             <div class="step active">
                 <div class="step-number">1</div>
@@ -470,10 +502,10 @@
             <h1 class="section-title">Paso 1: Seleccionar Servicio</h1>
             <input type="text" placeholder="Buscar servicio....." class="search-bar">
         </div>
-        
+
         <!-- CONTENEDOR DE SERVICIOS -->
         <div class="services-wrapper">
-            
+
             <!-- Tarjeta 1 -->
             <div class="service-card" data-service-id="1">
                 <h3 class="service-card-title">Corte de cabello clásico</h3>
@@ -494,7 +526,7 @@
                 <p class="service-card-duration">Duración aprox: 35 min</p>
                 <p class="service-card-price">Precio: S/. 40.00</p>
             </div>
-            
+
             <!-- Tarjeta 4 (Duplicada para llenar la cuadrícula) -->
             <div class="service-card" data-service-id="4">
                 <h3 class="service-card-title">Corte de barba premium</h3>
@@ -519,8 +551,9 @@
 
         <!-- Botón de Siguiente -->
         <button class="next-button">
-            Siguiente
+            <a href="/reservar/paso2.html" style="color: white; text-decoration: none;">Siguiente</a>
         </button>
+
     </div>
 
     <!-- FOOTER -->
@@ -536,7 +569,7 @@
         function toggleServiceSelection(card) {
             const serviceId = card.getAttribute('data-service-id');
             const isSelected = card.classList.toggle('selected'); // Añade/remueve la clase 'selected'
-            
+
             if (isSelected) {
                 // Si se selecciona, añade el ID si no está ya presente
                 if (!selectedServices.includes(serviceId)) {
@@ -550,31 +583,9 @@
             console.log('Servicios seleccionados:', selectedServices);
         }
 
-        // Asignar el evento click a todas las tarjetas de servicio
-        window.onload = function() {
-            const serviceCards = document.querySelectorAll('.service-card');
-            
-            serviceCards.forEach(card => {
-                // Añadir un identificador de servicio simple (ya añadido en el HTML)
-                // card.setAttribute('data-service-id', Math.random().toString(36).substring(2, 9)); 
 
-                card.addEventListener('click', function() {
-                    toggleServiceSelection(this);
-                });
-            });
-
-            // Ejemplo de manejo del botón Siguiente
-            const nextButton = document.querySelector('.next-button');
-            nextButton.addEventListener('click', function() {
-                if (selectedServices.length === 0) {
-                    alert('Por favor, selecciona al menos un servicio antes de continuar.');
-                    return;
-                }
-                // Aquí se manejaría la navegación al siguiente paso (Paso 2)
-                alert('Continuando al Paso 2 con los servicios seleccionados: ' + selectedServices.join(', '));
-            });
-        };
     </script>
-    
+
 </body>
+
 </html>
