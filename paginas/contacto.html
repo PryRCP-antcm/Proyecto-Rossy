@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ROSSY - Contacto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href="/css/contacto.css">
+    <style>
+        body {
+            background-color: #222222;
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contenedor {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px 0;
+            background-color: #1a1a1a;
+            color: #777;
+            font-size: 0.9em;
+            margin-top: auto;
+        }
+
+        .contacto-main {
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-grow: 1;
+            /* Por defecto, align-items: stretch hará que los hijos ocupen la misma altura */
+        }
+
+        .contacto-form-container {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .contacto-map-container {
+            flex: 1;
+            max-width: 500px;
+            /* ALTURA FIJA ELIMINADA para que pueda estirarse y ocupar la misma altura que el formulario */
+        }
+
+        .contacto-map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contacto-title {
+            color: #FF69B4;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        /* Estilos del nuevo formulario */
+        .form-group {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 12px;
+            border: 1px solid #FF69B4;
+            background-color: #333;
+            color: white;
+            border-radius: 5px;
+            font-size: 1em;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group label {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            background-color: #222;
+            color: #aaa;
+            padding: 0 5px;
+            pointer-events: none;
+            transition: 0.2s ease all;
+        }
+
+        .form-group input:focus + label,
+        .form-group textarea:focus + label,
+        .form-group input:not(:placeholder-shown) + label,
+        .form-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            left: 10px;
+            font-size: 0.85em;
+            color: #FF69B4;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: transparent;
+        }
+
+        .submit-group {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .enviar-btn {
+            background-color: #FF69B4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+
+        .enviar-btn:hover {
+            background-color: #ca4b8b;
+        }
+
+        .whatsapp-icon {
+            font-size: 40px;
+            color: #FF69B4;
+            cursor: pointer;
+            display: block;
+        }
+
+        .whatsapp-icon img {
+            width: 40px;
+            height: 40px;
+            /* Se aplica un filtro CSS para que el ícono de WhatsApp se vea color rosa/fucsia como el resto de la página */
+            filter: invert(30%) sepia(90%) saturate(1000%) hue-rotate(300deg) brightness(100%) contrast(100%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+               <header class="navbar">
+            <div class="logo">ROSSY</div>
+            <nav>
+                <ul>
+                    <li><a href="/index.html">Inicio</a></li>
+                    <li><a href="/paginas/nosotros.html">Nosotros</a></li>
+                    <li><a href="/paginas/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <select>
+                    <option>Lima</option>
+                    <option>Surco</option>
+                    <option>Lurin</option>
+                </select>
+                <button class="register">
+                    <a href="/auth/login.html">Login</a>
+                </button>
+                <button class="register">
+                    <a href="/auth/register.html">Registrarse</a>
+                </button>
+            </div>
+        </header>
+
+        <section class="contacto-main">
+            <div class="contacto-form-container">
+                <h2 class="contacto-title">Contacto</h2>
+
+                <form action="#" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <input type="text" name="nombre" id="nombre" placeholder="Nombre" required>
+                        <label for="nombre">Nombre</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="email" name="correo" id="correo" placeholder="Correo" required>
+                        <label for="correo">Correo</label>
+                    </div>
+
+                    <div class="form-group">
+                        <input type="text" name="asunto" id="asunto" placeholder="Asunto" required>
+                        <label for="asunto">Asunto</label>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea name="mensaje" id="mensaje" placeholder="Mensaje" required></textarea>
+                        <label for="mensaje">Mensaje</label>
+                    </div>
+
+                    <div class="submit-group">
+                        <button type="submit" class="enviar-btn">Enviar</button>
+                        <a href="https://wa.me/numerodetelefono" target="_blank" class="whatsapp-icon">
+                            <img src="https://cdn-icons-png.flaticon.com/512/1384/1384095.png" alt="WhatsApp">
+                        </a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="contacto-map-container">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15609.72045231881!2d-76.87151747721308!3d-12.013882400417037!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c3c864ac48f5%3A0xed1bde4c798d786e!2sUTP%20Santa%20Clara!5e0!3m2!1ses!2spe!4v1760639106357!5m2!1ses!2spe"
+                    width="600" height="750" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Todos los derechos reservados a Rossy ©</p>
+        </footer>
+    </div>
+
+    <script src="../Script.js"></script>
+    <script src="../js/contacto.js"></script>
+</body>
+
+</html>

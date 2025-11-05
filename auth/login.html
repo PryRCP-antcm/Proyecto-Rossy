@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona de Clientes - Login</title>
+    <link rel="stylesheet" href="/css/register.css">
+    <link rel="stylesheet" href="/css/nav.css">
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+    
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">ROSSY</div>
+        <nav>
+            <ul>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/paginas/nosotros.html">Nosotros</a></li>
+                <li><a href="/paginas/contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+            <div class="actions">
+                <select>
+                    <option>Lima</option>
+                    <option>Surco</option>
+                    <option>Lurin</option>
+                </select>
+                <button class="register">
+                    <a href="/auth/login.html">Login</a>
+                </button>
+                <button class="register">
+                    <a href="/auth/register.html">Registrarse</a>
+                </button>
+            </div>
+    </header>
+
+    <div class="main-content">
+        <!-- Contenedor principal del formulario de login -->
+        <div class="login-container">
+            <h1 class="title">Zona de Clientes</h1>
+            <hr class="divider">
+            <form class="login-form">
+                
+                <div class="input-field-wrapper">
+                    <!-- Placeholder "Correo" -->
+                    <input type="email" id="correo" placeholder="Correo" class="input-field">
+                </div>
+
+                <div class="input-field-wrapper">
+                    <!-- Placeholder "Contraseña" -->
+                    <input type="password" id="contrasena" placeholder="Contraseña" class="input-field">
+                </div>
+                
+                <button type="submit" class="submit-button">
+                    <span class="icon">→</span> Iniciar Sesión
+                </button>
+            </form>
+        </div>
+        
+        <!-- Botón Volver al Inicio (fuera del contenedor principal) -->
+        <button class="home-button">
+            <span class="icon">🏠</span> Volver al Inicio
+        </button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Todos los derechos reservados a Rossy ©</p>
+    </footer>
+    
+</body>
+</html>

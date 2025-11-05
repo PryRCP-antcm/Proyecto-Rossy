@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ROSSY - Reserva Tu Cita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="contenedor">
+        <header class="navbar">
+            <div class="logo">ROSSY</div>
+            <nav>
+                <ul>
+                    <li><a href="/index.html">Inicio</a></li>
+                    <li><a href="/paginas/nosotros.html">Nosotros</a></li>
+                    <li><a href="/paginas/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <select>
+                    <option>Lima</option>
+                    <option>Surco</option>
+                    <option>Lurin</option>
+                </select>
+                <button class="login"> <a href=""></a>Login</button>
+                <button class="register">
+                    <a href="/auth/register.html">Registrarse</a>
+                </button>
+            </div>
+        </header>
+
+        <section class="hero-carousel">
+            <div class="carousel">
+                <div class="carousel-image"
+                    style="background-image: url('https://admin.visualcity.pe/uploads/B_IMG_5087.jpg');"></div>
+                <div class="carousel-image"
+                    style="background-image: url('https://cdn1.treatwell.net/images/view/v2.i7379851.w1280.h800.x08ED9A36/');">
+                </div>
+                <div class="carousel-image"
+                    style="background-image: url('https://cdn1.treatwell.net/images/view/v2.i1102976.w1280.h800.x4DEECA71/');">
+                </div>
+            </div>
+            <div class="carousel-overlay">
+                <h1>Reserva Tu Cita</h1>
+                <button class="hero-btn">Agendar Ahora</button>
+                <div class="progress-bar"></div>
+            </div>
+        </section>
+
+
+        <section class="servicios" data-scroll-reveal>
+            <h2>Otros servicios</h2>
+            <div class="cards">
+                <div class="card slide-right">
+                    <img src="imagenes/corte.jfif" alt="Corte de cabello">
+                    <p>Corte de cabello</p>
+                </div>
+                <div class="card slide-up">
+                    <img src="imagenes/manicura.jpg" alt="Manicura">
+                    <p>Manicura</p>
+                </div>
+                <div class="card slide-left">
+                    <img src="imagenes/tratamiento-facial.jfif" alt="Tratamiento facial">
+                    <p>Tratamiento facial</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pasos" data-scroll-reveal>
+            <h2>Pasos para reservar</h2>
+            <section class="pasos-content">
+                <div class="pasos-header">
+                    <div class="paso slide-right">
+                        <div class="circle">
+                            <div class="spinner"></div>
+                            <span>1</span>
+                        </div>
+                        <p>Selección servicio</p>
+                    </div>
+                    <div class="paso slide-up delay-200">
+                        <div class="circle">
+                            <div class="spinner"></div>
+                            <span>2</span>
+                        </div>
+                        <p>Selección Estilista</p>
+                    </div>
+                    <div class="paso slide-up delay-400">
+                        <div class="circle">
+                            <div class="spinner"></div>
+                            <span>3</span>
+                        </div>
+                        <p>Selección Horario</p>
+                    </div>
+                    <div class="paso slide-left">
+                        <div class="circle">
+                            <div class="spinner"></div>
+                            <span>4</span>
+                        </div>
+                        <p>Confirmar cita</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="sedes" data-scroll-reveal>
+            <div class="sede slide-left">
+                <div class="sede-texto">
+                    <h3>Sede Lima</h3>
+                    <ul>
+                        <li>📍 Ubicación céntrica y moderna.</li>
+                        <li>💇‍♀️ Servicios de belleza integral.</li>
+                        <li>👩‍🎨 Estilistas profesionales.</li>
+                        <li>🏠 Ambiente cómodo y elegante.</li>
+                        <li>🕒 Horario: Lunes a sábado, 9:00 a.m. – 8:00 p.m.</li>
+                        <li>✨ Calidad, estilo y atención personalizada.</li>
+                    </ul>
+                </div>
+                <img src="imagenes/Lima.jpeg" alt="Sede Lima">
+            </div>
+
+            <div class="sede slide-right">
+                <img src="imagenes/Lima.jpeg" alt="Sede Surco">
+                <div class="sede-texto">
+                    <h3>Sede Surco</h3>
+                    <ul>
+                        <li>📍 Zona exclusiva y tranquila.</li>
+                        <li>💇‍♂️ Servicios premium de estilismo.</li>
+                        <li>🙋 Personal altamente capacitado.</li>
+                        <li>🏡 Ambiente moderno y relajante.</li>
+                        <li>🕙 Horario: Lunes a sábado, 10:00 a.m. – 8:00 p.m.</li>
+                        <li>💆‍♀️ Experiencia de belleza y bienestar.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="comentarios" data-scroll-reveal>
+            <h2>Comentarios</h2>
+            <div class="comentario-lista">
+                <div class="comentario slide-right delay-200">
+                    <h4>Alex Turner</h4>
+                    <p>“El mejor servicio de corte de cabello que he recibido”</p>
+                    <div class="estrellas">★★★★★</div>
+                </div>
+                <div class="comentario slide-up">
+                    <h4>Angela Ramírez</h4>
+                    <p>“Muy buena atención”</p>
+                    <div class="estrellas">★★★★★</div>
+                </div>
+                <div class="comentario slide-left delay-400">
+                    <h4>Cristina Palacios</h4>
+                    <p>“Volveré cada mes”</p>
+                    <div class="estrellas">★★★★★</div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Todos los derechos reservados a Rossy ©</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

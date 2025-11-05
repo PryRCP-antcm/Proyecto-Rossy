@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - Clientes</title>
+    <link rel="stylesheet" href="/css/register.css">
+    <link rel="stylesheet" href="/css/nav.css">
+</head>
+
+<body>
+        <header class="navbar">
+            <div class="logo">ROSSY</div>
+            <nav>
+                <ul>
+                    <li><a href="/index.html">Inicio</a></li>
+                    <li><a href="/paginas/nosotros.html">Nosotros</a></li>
+                    <li><a href="/paginas/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <select>
+                    <option>Lima</option>
+                    <option>Surco</option>
+                    <option>Lurin</option>
+                </select>
+                <button class="register">
+                    <a href="/auth/login.html">Login</a>
+                </button>
+                <button class="register">
+                    <a href="/auth/register.html">Registrarse</a>
+                </button>
+            </div>
+        </header>
+    <div class="container">
+
+        <h1 class="title">Crear cuenta-clientes</h1>
+        <hr class="divider">
+        <form class="form-grid">
+            <div class="input-field-wrapper">
+                <input type="text" placeholder="Nombre" class="input-field">
+            </div>
+            <div class="input-field-wrapper">
+                <input type="text" placeholder="Apellido" class="input-field">
+            </div>
+            <div class="input-field-wrapper">
+                <input type="tel" placeholder="Teléfono" class="input-field">
+            </div>
+            <div class="input-field-wrapper">
+                <input type="email" placeholder="Correo" class="input-field">
+            </div>
+            <div class="input-field-wrapper">
+                <input type="text" onfocus="(this.type='date')" onblur="(this.type='text')"
+                    placeholder="Fecha de nacimiento" class="input-field date-field">
+            </div>
+            <div class="input-field-wrapper">
+                <input type="text" placeholder="DNI" class="input-field">
+            </div>
+            <div class="input-field-wrapper">
+                <input type="password" placeholder="Contraseña" class="input-field">
+            </div>
+            <div class="input-field-wrapper">
+                <input type="password" placeholder="Repetir Contraseña" class="input-field">
+            </div>
+            <button type="submit" class="submit-button">
+                <span class="arrow">→</span> Crear Cuenta
+            </button>
+        </form>
+    </div>
+
+    <footer class="footer">
+        <p>Todos los derechos reservados a Rossy ©</p>
+    </footer>
+</body>
+
+</html>

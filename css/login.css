@@ -1,0 +1,339 @@
+ /* Importar la fuente Roboto de Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        /* --- ESTILOS GLOBALES DEL USUARIO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        html {
+            font-size: 150%; /* Aumenta el tamaño base de la fuente */
+        }
+        /* ------------------------------------ */
+
+
+        /* Color Palette - Actualizada para coincidir con los tonos del nuevo CSS */
+        :root {
+            --body-bg: #2b2b2b;
+            --navbar-bg: #1e1e1e;
+            --dark-grey: #333333; /* Usado para el contenedor del formulario (contraste) */
+            --medium-grey: #404040;
+            --pink-accent: #FF69B4; /* Hot Pink */
+            --light-pink-bg: #ca64a7; /* Tono de botón oscuro */
+            --text-color: #ffffff;
+            --focused-color: #f7a0d4; /* Color de enfoque (rosa claro) */
+        }
+
+        /* ------------------------------------------------------------------- */
+        /* --- SOLUCIÓN DE MAQUETACIÓN: NAV TOP, FOOTER BOTTOM, CONTENT CENTER --- */
+        /* ------------------------------------------------------------------- */
+        body {
+            /* Clave: Usa Flexbox para apilar y distribuir elementos verticalmente */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Asegura que el cuerpo ocupe toda la altura de la ventana */
+            
+            background-color: var(--body-bg); /* Nuevo fondo */
+            color: var(--text-color);
+            margin: 0;
+            /* Los estilos de centrado horizontal y vertical pasan a .main-content */
+        }
+
+        /* Contenedor que agrupa el formulario de login y el botón "Volver al Inicio" */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            flex-grow: 1; /* Ocupa todo el espacio vertical restante */
+            justify-content: center; /* Centra el contenido verticalmente dentro del espacio */
+            width: 100%;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 500px;
+            background-color: var(--dark-grey); /* Se mantiene ligeramente más claro que el navbar */
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 0 0 5px var(--pink-accent); 
+            margin: 0 auto; 
+        }
+        /* ------------------------------------------------------------------- */
+
+        /* --- NAVBAR STYLING (Basado en el CSS del usuario) --- */
+        .navbar {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--navbar-bg);
+            padding: 10px 20px;
+        }
+
+        .logo {
+            color: var(--pink-accent);
+            font-weight: bold;
+            font-size: 44px;
+        }
+
+        .navbar nav {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .navbar nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .navbar nav a {
+            position: relative;
+            text-decoration: none;
+            color: var(--pink-accent);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: var(--pink-accent);
+            transition: width 0.3s ease;
+        }
+
+        .navbar nav a:hover {
+            color: var(--text-color); /* Blanco */
+        }
+
+        .navbar nav a:hover::after {
+            width: 100%;
+        }
+
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Estilos base para Select y Botones de acción */
+        .location-select,
+        .nav-button {
+            padding: 5px 10px;
+            border: none;
+            background-color: #3c3c3c;
+            color: var(--pink-accent);
+            border-radius: 4px;
+            border: 2px solid var(--pink-accent);
+            cursor: pointer;
+            font-size: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.3s ease;
+        }
+
+        .location-select:hover,
+        .nav-button:hover {
+            color: white;
+        }
+
+        /* Estilos específicos para Login y Registrarse */
+        .login-btn,
+        .register-btn {
+            background-color: var(--pink-accent);
+            color: black;
+            font-weight: bold;
+        }
+
+        .login-btn:hover,
+        .register-btn:hover {
+            background-color: rgb(0, 0, 0);
+            color: var(--pink-accent);
+            transition: all 0.3s ease;
+        }
+        
+        /* Responsive Navbar - Necesario por el centrado absoluto */
+        @media (max-width: 900px) {
+            .navbar nav {
+                position: static;
+                transform: none;
+                order: 3; /* Mueve la navegación debajo de logo y acciones */
+                width: 100%;
+                text-align: center;
+            }
+            .navbar nav ul {
+                justify-content: center;
+                margin-top: 10px;
+            }
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: space-around;
+            }
+        }
+        @media (max-width: 600px) {
+            .actions {
+                gap: 10px;
+            }
+            .logo {
+                font-size: 30px;
+            }
+        }
+        /* ---------------------------------------------------- */
+
+
+        /* Header/Title Styling (Mantenido) */
+        .title {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(text-color);
+            margin-bottom: 5px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--pink-accent); 
+            opacity: 0.5;
+            margin: 15px 0 35px 0;
+        }
+
+        /* Form Layout (Mantenido) */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        /* INPUT FIELDS & FLOATING PLACEHOLDER (Mantenido) */
+        .input-field-wrapper {
+            position: relative;
+        }
+
+        .input-field {
+            background-color: var(--dark-grey);
+            color: var(--text-color);
+            border: 1px solid var(--pink-accent); 
+            border-radius: 15px;
+            padding: 18px 10px;
+            font-size: 1em;
+            width: 100%;
+            box-sizing: border-box;
+            outline: none;
+        }
+        
+        .input-field:not(:placeholder-shown)::placeholder {
+            color: transparent;
+        }
+        .input-field:focus::placeholder {
+            color: transparent;
+        }
+
+        .input-field::placeholder {
+            color: #ccc;
+            opacity: 1;
+            transition: all 0.2s ease-out;
+            transform: translateY(0);
+            font-size: 1em;
+            pointer-events: none; 
+            position: absolute; 
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            padding: 0 5px;
+            background-color: var(--dark-grey); 
+            z-index: 10;
+        }
+        
+        /* Efecto flotante */
+        .input-field:focus::placeholder,
+        .input-field:not(:placeholder-shown)::placeholder {
+            transform: translateY(-35px) scale(0.9); 
+            font-size: 0.75em; 
+            color: var(--focused-color); 
+            opacity: 1;
+        }
+
+        /* Submit Button ("Iniciar Sesión") (Mantenido) */
+        .submit-button {
+            background-color: var(--light-pink-bg); 
+            color: var(--dark-grey);
+            border: none;
+            border-radius: 5px;
+            padding: 15px 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.5s;
+        }
+
+        .submit-button:hover {
+            background-color: var(--pink-accent); 
+            color: var(--text-color);
+        }
+        
+        /* Home Button ("Volver al Inicio") (Mantenido) */
+        .home-button {
+            background-color: var(--light-pink-bg);
+            color: var(--dark-grey);
+            border: none;
+            border-radius: 5px;
+            padding: 15px 30px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.5s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .home-button:hover {
+            background-color: var(--pink-accent);
+            color: var(--text-color);
+        }
+        
+        .icon {
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+
+        /* Responsive adjustments (Mantenido) */
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 0 0 8px var(--pink-accent);
+            }
+        }
+
+        /* Estilos del Pie de Página (Footer) (Basado en el CSS del usuario) */
+        .footer {
+            background-color: var(--navbar-bg); /* Fondo oscuro */
+            text-align: center;
+            padding: 15px;
+            color: var(--pink-accent); /* Color principal */
+            font-size: 20px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .footer p {
+            margin: 0;
+            color: inherit; /* Hereda el rosa del footer */
+            font-size: 1em; 
+        }

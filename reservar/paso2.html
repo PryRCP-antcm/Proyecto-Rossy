@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paso 2: Seleccionar Estilista</title>
+    <style>
+        /* Importar la fuente Roboto de Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        /* --- ESTILOS GLOBALES DEL USUARIO --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        html {
+            font-size: 150%; /* Aumenta el tamaño base de la fuente */
+        }
+        /* ------------------------------------ */
+
+
+        /* Paleta de Colores Consistente */
+        :root {
+            --body-bg: #2b2b2b;
+            --navbar-bg: #1e1e1e;
+            --dark-grey: #333333; /* Usado para el contenedor principal */
+            --light-grey: #404040; /* Usado para las tarjetas de estilista */
+            --pink-accent: #FF69B4; /* Hot Pink */
+            --light-pink-bg: #ca64a7; /* Tono de botón oscuro */
+            --text-color: #ffffff;
+            --secondary-text: #cccccc;
+            --completed-step: #4CAF50; /* Verde o un color que indique completado */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: var(--body-bg);
+            color: var(--text-color);
+        }
+
+        /* Contenido Principal - Ocupa el espacio central */
+        .main-content {
+            flex-grow: 1;
+            padding: 20px 20px 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- NAVBAR STYLING --- */
+        .navbar {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--navbar-bg);
+            padding: 10px 20px;
+        }
+
+        .logo {
+            color: var(--pink-accent);
+            font-weight: bold;
+            font-size: 44px;
+        }
+        
+        .navbar nav {
+            display: flex;
+            position: static;
+            transform: none;
+            order: 0;
+            margin-left: 50px;
+        }
+
+        .navbar nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .navbar nav a {
+            position: relative;
+            text-decoration: none;
+            color: var(--pink-accent);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 20px;
+        }
+
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: var(--pink-accent);
+            transition: width 0.3s ease;
+        }
+
+        .navbar nav a:hover {
+            color: var(--text-color);
+        }
+
+        .navbar nav a:hover::after {
+            width: 100%;
+        }
+
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .location-select-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px;
+            border: 2px solid var(--pink-accent);
+            background-color: #3c3c3c;
+            color: var(--pink-accent);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+        .location-select-wrapper:hover {
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg); 
+        }
+
+        .location-select-wrapper select {
+            background-color: transparent;
+            color: inherit;
+            border: none;
+            outline: none;
+            appearance: none; 
+            cursor: pointer;
+            font-size: 1em;
+            padding-right: 20px; 
+        }
+
+        .location-select-wrapper .select-icon {
+            font-size: 0.8em;
+            pointer-events: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-button {
+            padding: 5px 10px;
+            border: 2px solid var(--pink-accent);
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-button:hover {
+            background-color: var(--navbar-bg);
+            color: var(--pink-accent);
+        }
+
+
+        /* Responsive Navbar */
+        @media (max-width: 900px) {
+            .navbar {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .navbar nav {
+                margin: 10px 0;
+                order: 3;
+            }
+            .actions {
+                margin-top: 10px;
+                gap: 15px;
+            }
+        }
+
+        /* --- ESTILOS DEL STEPPER (PASOS) --- */
+        .stepper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            flex-basis: 0;
+            flex-grow: 1;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: var(--dark-grey);
+            color: var(--text-color);
+            border: 2px solid #555;
+            font-weight: bold;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        /* Estilo para el paso completado (Paso 1) */
+        .step.completed .step-number {
+            background-color: var(--completed-step);
+            color: var(--navbar-bg);
+            border-color: var(--completed-step);
+        }
+
+        /* Estilo para el paso activo (Paso 2) */
+        .step.active .step-number {
+            background-color: var(--pink-accent);
+            color: var(--navbar-bg);
+            border: 2px solid var(--pink-accent);
+            position: relative;
+        }
+        
+        /* Línea divisoria */
+        .step-divider {
+            height: 2px;
+            background-color: #555;
+            width: 100%;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            z-index: 1;
+        }
+        
+        /* El último paso no necesita divisor a la derecha */
+        .step:last-child .step-divider {
+            display: none;
+        }
+        
+        /* Línea de progreso (entre pasos completados y activos) */
+        .step.completed .step-divider {
+            background-color: var(--pink-accent); /* Línea activa o completada es rosa */
+        }
+        .step.active .step-divider {
+             background-color: var(--pink-accent); /* La línea saliendo del paso activo también es rosa */
+        }
+        /* La línea que entra al paso activo (si no está completado) debe ser rosa */
+        .step:nth-child(2).active .step-divider,
+        .step:nth-child(3).active .step-divider {
+            background-color: var(--pink-accent); 
+        }
+
+
+        /* --- ANIMACIÓN DEL PASO ACTIVO (Anillo Pulsante) --- */
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0.4); /* Pink Accent */
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 105, 180, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 105, 180, 0);
+            }
+        }
+
+        .step.active .step-number {
+            animation: pulse-ring 1.5s infinite;
+        }
+        /* ------------------------------------------------ */
+
+
+        /* --- ESTILOS DEL CONTENIDO PRINCIPAL --- */
+        .header-section {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: var(--text-color);
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        /* Barra de búsqueda */
+        .search-bar {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px 20px;
+            border: 2px solid var(--pink-accent);
+            border-radius: 20px;
+            background-color: var(--body-bg);
+            color: var(--secondary-text);
+            font-size: 1em;
+            outline: none;
+            margin-bottom: 40px;
+        }
+
+        /* Contenedor de las Tarjetas de Estilista */
+        .stylist-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            background-color: var(--dark-grey);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 0 0 5px var(--pink-accent);
+            display: grid;
+            gap: 20px;
+            /* Diseño responsivo con Grid */
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            justify-items: center;
+        }
+
+        /* Tarjeta de Estilista */
+        .stylist-card {
+            background-color: var(--light-grey);
+            padding: 20px 10px;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            width: 100%;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+        }
+
+        .stylist-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--pink-accent);
+            background-color: #4a4a4a;
+        }
+
+        /* ESTILO PARA LA TARJETA SELECCIONADA (Selección Única) */
+        .stylist-card.selected {
+            background-color: var(--pink-accent);
+            border-color: var(--text-color);
+            transform: scale(1.02);
+            color: var(--navbar-bg); /* Texto oscuro en fondo rosa */
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Añadir un brillo */
+        }
+        /* Asegurar que el texto y el icono cambien de color en la selección */
+        .stylist-card.selected .stylist-name,
+        .stylist-card.selected .stylist-specialty,
+        .stylist-card.selected .stylist-card-icon {
+            color: var(--navbar-bg);
+        }
+
+        .stylist-card-icon {
+            /* Usamos SVG/Emoji simple para el avatar, o se podría usar un ícono de Font Awesome */
+            font-size: 3em; 
+            color: var(--pink-accent);
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+
+        .stylist-name {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 5px;
+            transition: color 0.2s;
+        }
+
+        .stylist-specialty {
+            font-size: 0.8em;
+            color: var(--secondary-text);
+            transition: color 0.2s;
+        }
+
+        /* Contenedor para botones de navegación inferior */
+        .navigation-buttons {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* Estilo general para botones de navegación */
+        .nav-action-button {
+            border: none;
+            border-radius: 8px;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Botón Atrás (Un poco más discreto) */
+        .back-button {
+            background-color: #555555;
+            color: var(--text-color);
+        }
+        .back-button:hover {
+            background-color: #777777;
+        }
+
+        /* Botón Siguiente (Color principal) */
+        .next-button {
+            background-color: var(--light-pink-bg);
+            color: var(--dark-grey);
+        }
+        .next-button:hover {
+            background-color: var(--pink-accent);
+            color: var(--text-color);
+        }
+
+
+        /* Estilos del Pie de Página (Footer) */
+        .footer {
+            background-color: var(--navbar-bg);
+            text-align: center;
+            padding: 15px;
+            color: var(--pink-accent);
+            font-size: 20px;
+            width: 100%;
+        }
+
+        .footer p {
+            margin: 0;
+            color: inherit;
+            font-size: 0.9em; 
+        }
+
+        /* Estilo para el mensaje temporal */
+        #messageBox {
+            position: fixed; 
+            top: 20px; 
+            right: 20px; 
+            background-color: var(--pink-accent); 
+            color: var(--navbar-bg); 
+            padding: 10px 20px; 
+            border-radius: 8px; 
+            z-index: 1000; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+            transition: opacity 0.5s; 
+            font-size: 1em;
+            opacity: 0;
+            pointer-events: none; /* No bloquear clicks */
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- HEADER / NAVBAR -->
+    <header class="navbar">
+        <div class="logo">ROSSY</div>
+        <nav>
+            <ul>
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/paginas/nosotros.html">Nosotros</a></li>
+                <li><a href="/paginas/contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="actions">
+            <div class="location-select-wrapper">
+                <span>Sede</span>
+                <select class="location-select">
+                    <option>Lima</option>
+                    <option>Surco</option>
+                    <option>Lurin</option>
+                </select>
+                <span class="select-icon">⌵</span>
+            </div>
+            <button class="nav-button">
+                Cerrar Sesión
+            </button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <!-- STEPS PROGRESS BAR -->
+        <div class="stepper">
+            
+            <!-- Paso 1 (Completado) -->
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 2 (Activo y Animado) -->
+            <div class="step active">
+                <div class="step-number">2</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 3 (Pendiente) -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-divider"></div>
+            </div>
+
+            <!-- Paso 4 (Pendiente) -->
+            <div class="step">
+                <div class="step-number">4</div>
+            </div>
+        </div>
+
+        <!-- TÍTULO Y BUSCADOR -->
+        <div class="header-section">
+            <h1 class="section-title">Paso 2: Seleccionar Estilista</h1>
+            <input type="text" placeholder="Buscar estilista....." class="search-bar">
+        </div>
+        
+        <!-- CONTENEDOR DE ESTILISTAS -->
+        <div class="stylist-wrapper">
+            
+            <!-- Tarjeta de Estilista 1 -->
+            <div class="stylist-card" data-stylist-id="S1">
+                <span class="stylist-card-icon">👤</span> <!-- Icono simple -->
+                <h3 class="stylist-name">Pedro García</h3>
+                <p class="stylist-specialty">Especialista en cortes modernos</p>
+            </div>
+
+            <!-- Tarjeta de Estilista 2 -->
+            <div class="stylist-card" data-stylist-id="S2">
+                <span class="stylist-card-icon">👤</span>
+                <h3 class="stylist-name">Ana Mendoza</h3>
+                <p class="stylist-specialty">Maestra en colorimetría</p>
+            </div>
+
+            <!-- Tarjeta de Estilista 3 -->
+            <div class="stylist-card" data-stylist-id="S3">
+                <span class="stylist-card-icon">👤</span>
+                <h3 class="stylist-name">Javier Rojas</h3>
+                <p class="stylist-specialty">Experto en peinados de novia</p>
+            </div>
+            
+            <!-- Tarjeta de Estilista 4 -->
+            <div class="stylist-card" data-stylist-id="S4">
+                <span class="stylist-card-icon">👤</span>
+                <h3 class="stylist-name">Lucía Torres</h3>
+                <p class="stylist-specialty">Diseño de uñas y manicura</p>
+            </div>
+
+            <!-- Tarjeta de Estilista 5 -->
+            <div class="stylist-card" data-stylist-id="S5">
+                <span class="stylist-card-icon">👤</span>
+                <h3 class="stylist-name">Roberto Cruz</h3>
+                <p class="stylist-specialty">Cortes masculinos y cuidado de barba</p>
+            </div>
+
+            <!-- Tarjeta de Estilista 6 -->
+            <div class="stylist-card" data-stylist-id="S6">
+                <span class="stylist-card-icon">👤</span>
+                <h3 class="stylist-name">Sofía Ramos</h3>
+                <p class="stylist-specialty">Tratamientos capilares y alisados</p>
+            </div>
+        </div>
+
+        <!-- Botones de Navegación -->
+        <div class="navigation-buttons">
+            <button class="nav-action-button back-button">
+                Atrás
+            </button>
+            <button class="nav-action-button next-button">
+                Siguiente
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor de mensajes temporales (reemplaza alert) -->
+    <div id="messageBox"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Todos los derechos reservados a Rossy ©</p>
+    </footer>
+    
+    <script>
+        // Variable para almacenar el ID o nombre del estilista seleccionado
+        let selectedStylistId = null;
+
+        // Función para mostrar un mensaje temporal (sustituye a alert)
+        function showTemporaryMessage(message) {
+            let messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.style.opacity = '1';
+
+            setTimeout(() => {
+                messageBox.style.opacity = '0';
+            }, 3000);
+        }
+
+        // Función para manejar la selección de tarjetas (Selección Única)
+        function handleStylistSelection(clickedCard) {
+            const allCards = document.querySelectorAll('.stylist-card');
+            
+            // 1. Remover la clase 'selected' de todas las tarjetas
+            allCards.forEach(card => {
+                card.classList.remove('selected');
+            });
+
+            // 2. Añadir la clase 'selected' solo a la tarjeta clickeada
+            clickedCard.classList.add('selected');
+
+            // 3. Almacenar el ID del estilista seleccionado
+            // Usamos el data-stylist-id para identificarlo
+            selectedStylistId = clickedCard.getAttribute('data-stylist-id'); 
+
+            console.log('Estilista seleccionado ID:', selectedStylistId);
+        }
+
+        // Inicialización y Listeners
+        window.onload = function() {
+            const stylistCards = document.querySelectorAll('.stylist-card');
+            
+            stylistCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    handleStylistSelection(this);
+                });
+            });
+
+            // Manejo del botón Siguiente
+            const nextButton = document.querySelector('.next-button');
+            nextButton.addEventListener('click', function() {
+                if (!selectedStylistId) {
+                    showTemporaryMessage("Por favor, selecciona un estilista antes de continuar.");
+                    return;
+                }
+                
+                // Aquí se manejaría la navegación al siguiente paso (Paso 3)
+                const stylistName = document.querySelector(`.stylist-card[data-stylist-id="${selectedStylistId}"] .stylist-name`).textContent;
+                showTemporaryMessage(`Continuando al Paso 3 con el estilista: ${stylistName}`);
+            });
+
+             // Manejo del botón Atrás
+            const backButton = document.querySelector('.back-button');
+            backButton.addEventListener('click', function() {
+                // Lógica de navegación a la página anterior (Paso 1: seleccionar_servicio.html)
+                showTemporaryMessage("Volviendo al Paso 1: Selección de Servicio");
+                // window.location.href = 'seleccionar_servicio.html'; // Descomentar para navegación real
+            });
+        };
+    </script>
+</body>
+</html>

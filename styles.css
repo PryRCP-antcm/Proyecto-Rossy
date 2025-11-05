@@ -1,0 +1,519 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+html {
+  font-size: 150%; /* equivale visualmente a hacer zoom al 150% */
+}
+
+body {
+  background-color: #2b2b2b;
+  color: white;
+}
+
+.navbar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e1e1e;
+  padding: 10px 20px;
+}
+
+.logo {
+  color: #FF69B4;
+  font-weight: bold;
+  font-size: 44px;
+}
+
+.navbar nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navbar nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar nav a {
+  position: relative;
+  text-decoration: none;
+  color: #FF69B4;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px; /* justo debajo del texto */
+  width: 0;
+  height: 2px;
+  background-color: #FF69B4;
+  transition: width 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: #ffffff;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+
+.actions select,
+.actions button {
+  padding: 5px 10px;
+  border: none;
+  background-color: #3c3c3c;
+  color: #FF69B4;
+  border-radius: 4px;
+  border: 2px solid #FF69B4;
+  cursor: pointer;
+  font-size: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.actions select::after,
+.actions button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #FF69B4;
+  transition: width 0.3s ease;
+}
+
+.actions select:hover::after,
+.actions button:hover::after {
+  width: 100%;
+}
+
+.actions button:hover,
+.actions select:hover {
+  color: white;
+}
+
+.login,
+.register {
+  background-color: #FF69B4;
+  color: black;
+  font-weight: bold;
+}
+
+.login:hover,
+.register:hover {
+  background-color: rgb(0, 0, 0);
+  color: #FF69B4;
+  transition: all 0.3s ease;
+}
+
+
+.hero-btn {
+  padding: 10px 20px;
+  background-color: #FF69B4;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+  color: black;
+  transition: all 0.3s ease;
+  transform: scale(1.25);
+  box-shadow: 0 4px 8px rgba(255, 105, 180, 0.3);
+}
+
+.hero-btn:hover {
+  background-color: #ff51c2;
+  color: white;
+  transform: scale(1.50);
+  box-shadow: 0 6px 12px rgba(255, 105, 180, 0.5);
+}
+
+
+/* CARRUSEL HERO */
+.hero-carousel {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+}
+
+.carousel {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+    
+    /* Mantenemos la aceleración por hardware por si acaso */
+    transform: translateZ(0); 
+    -webkit-transform: translateZ(0); 
+    will-change: transform;
+}
+
+.carousel-image {
+    flex: 1 0 100%;
+    /* Eliminamos background-size: cover; y background-position: center; */
+    position: relative; /* Asegura que la imagen hija se posicione correctamente */
+}
+
+/* === NUEVO CSS PARA LAS IMAGENES DENTRO DEL CARRUSEL === */
+.carousel-image img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* Asegura que la imagen cubra el contenedor (como 'cover') */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Centra la imagen, contrarrestando el 50% de arriba y izquierda */
+    transform: translate(-50%, -50%); 
+    
+    /* Esta es la clave: El navegador renderiza la etiqueta <img> con mayor nitidez */
+    /* forzando al navegador a usar el mejor método de escalado */
+    image-rendering: auto; 
+}
+/* ==================================================== */
+
+/* ... El resto de tu CSS (incluido el body con transform: scale(1.5) o tu factor deseado) sigue igual ... */
+
+.carousel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 2px 2px 5px black;
+}
+
+.hero-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #FF69B4;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Progress bar */
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 5px;
+  background-color: #FF69B4;
+  width: 0%;
+}
+
+@keyframes progressAnim {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+
+.servicios {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.servicios h2 {
+  color: #FF69B4;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: #3a3a3a;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 380px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card p {
+  padding: 25px;
+  color: #FF69B4;
+  font-weight: bold;
+}
+
+.pasos {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.pasos h2 {
+  color: #FF69B4;
+  margin-bottom: 30px;
+}
+
+.pasos-header {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.paso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.circle {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle span {
+  position: absolute;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  z-index: 2;
+}
+
+.spinner {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 8px solid transparent;
+  border-top: 8px solid #FF69B4;
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+  z-index: 1;
+}
+
+.paso p {
+  margin-top: 10px;
+  color: #FF69B4;
+  font-weight: 500;
+}
+
+/* Animación */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+/* SECCIÓN DE SEDES */
+.sedes {
+  padding: 40px 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.sede {
+  background-color: #3a3a3a;
+  border-radius: 8px;
+  padding: 0; /* Elimina el padding para que la imagen toque el borde */
+  display: flex;
+  gap: 0; /* Sin espacio entre imagen y texto */
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.sede img {
+  width: 50%; /* 50% para que ocupe la mitad del espacio */
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px 0 0 8px; /* Solo redondear el borde izquierdo */
+}
+
+.sede-texto {
+  width: 50%; /* También ocupa el 50% del espacio */
+  color: white;
+  padding: 20px; /* Agrega algo de espacio interno */
+  font-size: 24px;
+}
+
+.sede-texto h3 {
+  color: #FF69B4;
+  margin-bottom: 10px;
+}
+
+.sede-texto ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.sede-texto li {
+  margin-bottom: 6px;
+  font-size: 20px; /* Ajusta tamaño de texto */
+}
+
+
+/* SECCIÓN DE COMENTARIOS */
+.comentarios {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.comentarios h2 {
+  color: #FF69B4;
+  margin-bottom: 20px;
+}
+
+.comentario-lista {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.comentario {
+  background-color: #3a3a3a;
+  padding: 20px;
+  border-radius: 8px;
+  width: 380px;
+  color: white;
+}
+
+.comentario h4 {
+  margin-bottom: 10px;
+  color: #FF69B4;
+}
+
+.comentario p {
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.estrellas {
+  color: #FF69B4;
+  font-size: 18px;
+}
+
+/* FOOTER */
+.footer {
+  background-color: #1e1e1e;
+  text-align: center;
+  padding: 15px;
+  color: #FF69B4;
+  font-size: 20px;
+}
+
+
+/* ======================================= */
+/* === SCROLL REVEAL ANIMATIONS (NUEVO)=== */
+/* ======================================= */
+
+/* Estado inicial: Ocultar y mover todos los elementos que tienen animación */
+[data-scroll-reveal] h2,
+[data-scroll-reveal] .cards > *,
+[data-scroll-reveal] .pasos-header > *,
+[data-scroll-reveal] .sede,
+[data-scroll-reveal] .comentario {
+    opacity: 0;
+    transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Curva de transición elegante */
+}
+
+/* 1. Animaciones por dirección inicial */
+.slide-left {
+    transform: translateX(100px);
+}
+.slide-right {
+    transform: translateX(-100px);
+}
+.slide-up {
+    transform: translateY(50px);
+}
+
+/* 2. Clases de retardo (Delay) para escalonar la aparición */
+.delay-200 {
+    transition-delay: 0.2s !important;
+}
+.delay-400 {
+    transition-delay: 0.4s !important;
+}
+.delay-600 {
+    transition-delay: 0.6s !important;
+}
+
+
+/* 3. Estado final: CLASE .show (Añadida por JavaScript) */
+/* Todos vuelven a su posición original y se vuelven visibles */
+[data-scroll-reveal].show h2,
+[data-scroll-reveal] .show,
+[data-scroll-reveal] .cards > .show,
+[data-scroll-reveal] .pasos-header > .show,
+[data-scroll-reveal] .sede.show,
+[data-scroll-reveal] .comentario.show {
+    opacity: 1;
+    transform: translate(0, 0); /* Mueve a la posición final */
+}
+
+/* El h2 de cada sección necesita una transición individual si la sección completa no se mueve */
+[data-scroll-reveal] h2 {
+    transition-delay: 0.1s;
+    transform: translateY(-20px);
+}
+[data-scroll-reveal].show h2 {
+    transform: translateY(0);
+}
+
+/* Sobreescribe las reglas del contenedor padre si tienen la clase .show */
+.servicios.show .card,
+.pasos.show .paso,
+.sedes.show .sede,
+.comentarios.show .comentario {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+.register a {
+  text-decoration: none; /* Quita la línea del enlace */
+  color: #FF69B4;          /* Texto blanco */
+  display: block;        /* Ocupa todo el botón */
+}
+
+.register a:visited {
+  color: #FF69B4;          /* Evita el color morado del enlace visitado */
+}
+.register a:hover {
+  color: white;       /* Cambia el color al pasar el ratón */
+}

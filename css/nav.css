@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+html {
+  font-size: 150%; /* equivale visualmente a hacer zoom al 150% */
+}
+
+body {
+  background-color: #2b2b2b;
+  color: white;
+}
+
+.navbar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1e1e1e;
+  padding: 10px 20px;
+}
+
+.logo {
+  color: #FF69B4;
+  font-weight: bold;
+  font-size: 44px;
+}
+
+.navbar nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navbar nav ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.navbar nav a {
+  position: relative;
+  text-decoration: none;
+  color: #FF69B4;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px; /* justo debajo del texto */
+  width: 0;
+  height: 2px;
+  background-color: #FF69B4;
+  transition: width 0.3s ease;
+}
+
+.navbar nav a:hover {
+  color: #ffffff;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+
+.actions select,
+.actions button {
+  padding: 5px 10px;
+  border: none;
+  background-color: #3c3c3c;
+  color: #FF69B4;
+  border-radius: 4px;
+  border: 2px solid #FF69B4;
+  cursor: pointer;
+  font-size: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.3s ease;
+}
+
+.actions select::after,
+.actions button::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #FF69B4;
+  transition: width 0.3s ease;
+}
+
+.actions select:hover::after,
+.actions button:hover::after {
+  width: 100%;
+}
+
+.actions button:hover,
+.actions select:hover {
+  color: white;
+}
+
+.login,
+.register {
+  background-color: #FF69B4;
+  color: black;
+  font-weight: bold;
+}
+
+.login:hover,
+.register:hover {
+  background-color: rgb(0, 0, 0);
+  color: #FF69B4;
+  transition: all 0.3s ease;
+}
+
+/* FOOTER */
+.footer {
+  background-color: #1e1e1e;
+  text-align: center;
+  padding: 15px;
+  color: #FF69B4;
+  font-size: 20px;
+}
+
+.register a {
+  text-decoration: none; /* Quita la línea del enlace */
+  color: #FF69B4;          /* Texto blanco */
+  display: block;        /* Ocupa todo el botón */
+}
+
+.register a:visited {
+  color: #FF69B4;          /* Evita el color morado del enlace visitado */
+}
+.register a:hover {
+  color: white;       /* Cambia el color al pasar el ratón */
+}
