@@ -583,6 +583,15 @@
             console.log('Servicios seleccionados:', selectedServices);
         }
 
+        document.addEventListener('DOMContentLoaded', () => {
+            const serviceCards = document.querySelectorAll('.service-card');
+
+            serviceCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    toggleServiceSelection(card);
+                });
+            });
+        });
 
     </script>
 
